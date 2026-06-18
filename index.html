@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Campus Guild is a verified student-to-student skill exchange platform with services, orders, roles, admin controls, and a privacy-aware assistant." />
+  <title>Campus Guild | Student Skill Exchange Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="noise-layer" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <nav class="nav-shell" aria-label="Main navigation">
+      <a href="#top" class="brand" aria-label="Campus Guild home">
+        <span class="brand-mark" aria-hidden="true">CG</span>
+        <span><strong>Campus Guild</strong><small>Student Skill Exchange</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#trust">Trust & Safety</a>
+        <a href="#validation">Validation</a>
+        <a href="#assistant">Safe Help Bot</a>
+        <button class="nav-pill" id="openAuthBtn">Login / Signup</button>
+        <button class="nav-pill muted hidden" id="openDashboardBtn">Dashboard</button>
+        <button class="nav-pill danger hidden" id="logoutBtn">Logout</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-pad">
+      <div class="hero-grid container">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">University-based verified marketplace</span>
+          <h1>Find reliable student help without losing trust, time, or money.</h1>
+          <p class="lead">Campus Guild connects students who need academic, creative, or technical help with verified student service providers inside a campus-friendly ecosystem.</p>
+          <div class="hero-actions">
+            <a href="#services" class="btn btn-primary">Explore services</a>
+            <button class="btn btn-ghost" id="heroSignupBtn">Create profile</button>
+          </div>
+          <div class="hero-proof" aria-label="Prototype validation metrics">
+            <div><strong id="metricUsers">326</strong><span>demo visits</span></div>
+            <div><strong id="metricProfiles">6</strong><span>student profiles</span></div>
+            <div><strong id="metricOrders">6</strong><span>service requests</span></div>
+          </div>
+        </div>
+        <div class="hero-visual reveal delay-1" aria-label="Campus Guild platform preview">
+          <div class="orb orb-one"></div>
+          <div class="orb orb-two"></div>
+          <div class="glass-card main-card tilt-card">
+            <div class="card-topline"><span class="live-dot"></span><span>Pilot activity</span><strong>Campus Guild</strong></div>
+            <div class="score-ring" aria-hidden="true"><span>92%</span><small>trust need matched</small></div>
+            <div class="mini-metrics"><span>verified profiles</span><span>reviews</span><span>safe requests</span></div>
+          </div>
+          <div class="floating-card card-a"><strong>Verified profile</strong><span>University email + department check</span></div>
+          <div class="floating-card card-b"><strong>Reviews & portfolio</strong><span>See previous work before hiring</span></div>
+          <div class="floating-card card-c"><strong>Complaint support</strong><span>Track issues and service completion</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container trust-strip reveal" id="trust">
+      <article><span class="icon">✓</span><h3>Verified students</h3><p>Profiles can be checked through university email, ID, department, or semester details.</p></article>
+      <article><span class="icon">★</span><h3>Reviews & ratings</h3><p>Students can view service quality signals before booking another student.</p></article>
+      <article><span class="icon">↔</span><h3>Clear pricing</h3><p>Fixed, negotiable, and work-based pricing options keep expectations clear.</p></article>
+      <article><span class="icon">!</span><h3>Complaint support</h3><p>Built-in reporting and service tracking solve trust, delay, and quality concerns.</p></article>
+    </section>
+
+    <section class="section-pad" id="services">
+      <div class="container section-head reveal">
+        <span class="eyebrow">Live-style service board</span>
+        <h2>Browse student services</h2>
+        <p>Search verified-style student services, request an order, or login as a provider to publish your own listing.</p>
+      </div>
+      <div class="container filters reveal delay-1">
+        <label><span>Search</span><input id="searchInput" type="search" placeholder="Search coding, editing, tutoring..." /></label>
+        <label><span>Category</span><select id="categoryFilter"><option value="all">All categories</option></select></label>
+        <label><span>Sort</span><select id="sortSelect"><option value="recommended">Recommended</option><option value="priceLow">Lowest price</option><option value="ratingHigh">Highest rating</option></select></label>
+      </div>
+      <div class="container service-grid" id="serviceGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="section-pad surface" id="how-it-works">
+      <div class="container section-head reveal"><span class="eyebrow">Order workflow</span><h2>How Campus Guild works</h2></div>
+      <div class="container steps-grid reveal delay-1">
+        <article><span>01</span><h3>Signup by role</h3><p>Choose Student or Service Provider. Private admin access is handled separately through the protected admin email.</p></article>
+        <article><span>02</span><h3>Publish or request</h3><p>Providers publish services with portfolio summaries. Students request an order without sharing personal contact.</p></article>
+        <article><span>03</span><h3>Track safely</h3><p>Orders get a tracking ID, status, due date, price estimate, and complaint/support option.</p></article>
+        <article><span>04</span><h3>Admin control</h3><p>Admin dashboard reviews users, listings, orders, and can update order status during the pilot.</p></article>
+      </div>
+    </section>
+
+    <section class="section-pad" id="join">
+      <div class="container dashboard-teaser reveal">
+        <div><span class="eyebrow">Become a service provider</span><h2>Add your skill profile</h2><p>Login as a provider and publish a service. In Firebase mode it will be stored in Firestore for all users.</p></div>
+        <button class="btn btn-primary" id="providerShortcutBtn">Open provider dashboard</button>
+      </div>
+    </section>
+
+    <section class="section-pad surface" id="validation">
+      <div class="container section-head reveal"><span class="eyebrow">Survey-backed product validation</span><h2>Customer validation snapshot</h2><p>Based on the eight printed survey forms collected for the OAP.</p></div>
+      <div class="container validation-grid reveal delay-1">
+        <article><strong>8</strong><span>respondents</span><p>5 female, 3 male from SE, CS, DPT, Nursing, Psychology, Pharmacy, and BBA.</p></article>
+        <article><strong>Top issue</strong><span>trust gap</span><p>Students want verified profiles, reviews, previous work, and quality checks.</p></article>
+        <article><strong>Top features</strong><span>reviews + safety</span><p>Reviews, portfolio, pricing, chat, secure payment, and complaint support were preferred.</p></article>
+        <article><strong>Validation</strong><span>positive interest</span><p>Most respondents found the platform useful and would recommend it to classmates.</p></article>
+      </div>
+    </section>
+
+    <section class="section-pad" id="assistant">
+      <div class="container assistant-grid reveal">
+        <div>
+          <span class="eyebrow">Privacy-aware support bot</span>
+          <h2>Ask about pricing, order status, services, and safety.</h2>
+          <p>The assistant blocks personal contact sharing and keeps the conversation limited to Campus Guild support topics.</p>
+          <div class="bot-pills"><button data-prompt="What is the price for presentation help?">Pricing</button><button data-prompt="Check order CG-1024">Order status</button><button data-prompt="How can I add my service?">Add service</button><button data-prompt="What should I do if quality is poor?">Complaint</button></div>
+        </div>
+        <div class="bot-card">
+          <div class="bot-header"><span class="brand-mark small">CG</span><div><strong>Guild Safe Bot</strong><small>Campus-only support</small></div></div>
+          <div class="bot-messages" id="botMessages"><div class="bot-msg bot">Hi! I can help with service pricing, order tracking, adding services, verification, and complaint support. Please do not share phone numbers, emails, IDs, or social handles.</div></div>
+          <form class="bot-input" id="botForm"><input id="botInput" type="text" placeholder="Ask about pricing, order ID, or safety..." /><button type="submit">Send</button></form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-grid"><div><strong>Campus Guild</strong><p>A student skill exchange platform for verified campus services.</p></div><div><span>Data mode</span><span id="modeLabel">Local storage</span></div></div></footer>
+
+  <div class="modal-overlay hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-card auth-card">
+      <button class="modal-close" data-close="authModal">×</button>
+      <h2 id="authTitle">Login or create account</h2>
+      <p class="muted-text">Login as a student, provider, or private admin. Student and provider quick access is available for presentation testing.</p>
+      <div class="tab-row"><button class="tab active" data-auth-tab="login">Login</button><button class="tab" data-auth-tab="signup">Signup</button></div>
+      <form id="authForm" class="form-grid">
+        <label><span>Name</span><input id="authName" type="text" placeholder="Your name" /></label>
+        <label><span>Email</span><input id="authEmail" type="email" placeholder="student@campus.edu" required /></label>
+        <label><span>Password</span><input id="authPassword" type="password" placeholder="Minimum 6 characters" required /></label>
+        <label><span>Role</span><select id="authRole"><option value="student">Student</option><option value="provider">Service Provider</option></select></label>
+        <button class="btn btn-primary full" type="submit" id="authSubmit">Login</button>
+        <button class="link-button" type="button" id="forgotPasswordBtn">Forgot password?</button>
+      </form>
+      <div class="demo-logins"><button data-demo-login="student">Student quick login</button><button data-demo-login="provider">Provider quick login</button><small>Private admin login is not shown publicly.</small></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="dashboardModal" role="dialog" aria-modal="true" aria-labelledby="dashboardTitle">
+    <div class="modal-card dashboard-card">
+      <button class="modal-close" data-close="dashboardModal">×</button>
+      <div class="dashboard-head"><div><h2 id="dashboardTitle">Dashboard</h2><p id="dashboardUser" class="muted-text">Manage your Campus Guild activity.</p></div><span class="role-badge" id="roleBadge">student</span></div>
+      <div id="dashboardContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+    <div class="modal-card auth-card">
+      <button class="modal-close" data-close="orderModal">×</button>
+      <h2 id="orderTitle">Request service</h2>
+      <p id="orderServiceSummary" class="muted-text"></p>
+      <form id="orderForm" class="form-grid">
+        <label><span>Work brief</span><textarea id="orderBrief" rows="4" placeholder="Explain what you need. Do not write phone number, email, address, or social handle." required></textarea></label>
+        <label><span>Deadline</span><input id="orderDeadline" type="date" required /></label>
+        <label><span>Budget range</span><select id="orderBudget"><option>Rs. 100-300</option><option>Rs. 300-500</option><option>Rs. 500-1000</option><option>Depends on work</option></select></label>
+        <p class="muted-text" id="orderPriceBreakdown"></p><button class="btn btn-primary full" type="submit">Submit request for admin review</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="paymentProofModal" role="dialog" aria-modal="true" aria-labelledby="paymentProofTitle">
+    <div class="modal-card auth-card">
+      <button class="modal-close" data-close="paymentProofModal">×</button>
+      <h2 id="paymentProofTitle">Submit payment proof</h2>
+      <p class="muted-text" id="paymentProofSummary"></p>
+      <form id="paymentProofForm" class="form-grid">
+        <input type="hidden" id="paymentProofOrderId" />
+        <label><span>Payment method</span><select id="paymentMethod"><option>JazzCash</option><option>EasyPaisa</option></select></label>
+        <label><span>Transaction ID / proof note</span><textarea id="paymentProofText" rows="4" placeholder="Write transaction ID or short proof note only. Do not write your personal phone number." required></textarea></label>
+        <button class="btn btn-primary full" type="submit">Send to admin</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="supportChatModal" role="dialog" aria-modal="true" aria-labelledby="supportChatTitle">
+    <div class="modal-card auth-card">
+      <button class="modal-close" data-close="supportChatModal">×</button>
+      <h2 id="supportChatTitle">Admin chat</h2>
+      <p class="muted-text" id="supportChatSummary"></p>
+      <div class="support-chat-history" id="supportChatHistory"></div>
+      <form id="supportChatForm" class="form-grid">
+        <input type="hidden" id="supportChatOrderId" />
+        <label><span>Support message</span><textarea id="supportChatText" rows="4" placeholder="Admin can send payment instructions here. Students/providers should not share personal contact details." required></textarea></label>
+        <button class="btn btn-primary full" type="submit">Send support message</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="messageModal" role="dialog" aria-modal="true" aria-labelledby="messageTitle">
+    <div class="modal-card message-card">
+      <button class="modal-close" data-close="messageModal">×</button>
+      <h2 id="messageTitle">Campus Guild</h2>
+      <p id="messageBody"></p>
+      <button class="btn btn-primary" data-close="messageModal">Close</button>
+    </div>
+  </div>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
